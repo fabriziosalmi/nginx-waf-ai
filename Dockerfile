@@ -11,13 +11,17 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Unprivileged runtime user with a fixed UID
+RUN groupadd --gid 10001 wafai \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin wafai
+
 # Copy application code
-COPY src/ src/
-COPY cli.py .
-COPY run_server.py .
+COPY --chown=wafai:wafai src/ src/
+COPY --chown=wafai:wafai cli.py .
+COPY --chown=wafai:wafai run_server.py .
 
 # Create directories for models, logs, and config
-RUN mkdir -p models logs config data
+RUN mkdir -p models logs config data && chown -R wafai:wafai /app
 
 # Set environment variables
 ENV PYTHONPATH=/app
@@ -27,6 +31,8 @@ ENV WAF_AI_PORT=8000
 
 # Expose the API port
 EXPOSE 8000
+
+USER wafai
 
 # Default command (the one docker-compose.yml runs too)
 CMD ["python", "run_server.py"]

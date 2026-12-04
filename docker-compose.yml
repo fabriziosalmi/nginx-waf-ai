@@ -20,7 +20,7 @@ services:
       dockerfile: Dockerfile
     container_name: waf-control-panel
     ports:
-      - "8090:80"
+      - "8090:8080"
     depends_on:
       - waf-api
     restart: unless-stopped
@@ -43,6 +43,10 @@ services:
       - ./models:/app/models
       - ./logs:/app/logs
       - ./docker/shared/waf-rules:/app/waf-rules
+    # The image runs as UID 10001. On a Linux host the bind-mounted ./data,
+    # ./models and ./logs must be writable by it: either chown them to 10001 or
+    # run the container as yourself with WAF_UID=$(id -u) WAF_GID=$(id -g).
+    user: "${WAF_UID:-10001}:${WAF_GID:-10001}"
     depends_on:
       redis:
         condition: service_healthy
