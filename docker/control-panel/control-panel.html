@@ -181,6 +181,17 @@
             cursor: pointer;
         }
         
+        /* The nav items are buttons, so they take keyboard focus and
+           Enter/Space; this resets the native button look. */
+        button.nav-item {
+            width: 100%;
+            background: none;
+            border: 0;
+            border-right: 3px solid transparent;
+            font: inherit;
+            text-align: left;
+        }
+
         .nav-item:hover {
             background: var(--gray-50);
             color: var(--primary-600);
@@ -1050,34 +1061,34 @@
             <div class="nav-menu">
                 <div class="nav-section">
                     <div class="nav-section-title">Overview</div>
-                    <div class="nav-item active" onclick="showSection('dashboard')">
+                    <button type="button" class="nav-item active" onclick="showSection('dashboard')">
                         <span class="nav-item-icon">📊</span>
                         <span class="nav-item-text">Dashboard</span>
-                    </div>
-                    <div class="nav-item" onclick="showSection('system-status')">
+                    </button>
+                    <button type="button" class="nav-item" onclick="showSection('system-status')">
                         <span class="nav-item-icon">⚡</span>
                         <span class="nav-item-text">System Status</span>
-                    </div>
+                    </button>
                 </div>
                 
                 <div class="nav-section">
                     <div class="nav-section-title">Services</div>
-                    <div class="nav-item" onclick="showSection('traffic-control')">
+                    <button type="button" class="nav-item" onclick="showSection('traffic-control')">
                         <span class="nav-item-icon">🌐</span>
                         <span class="nav-item-text">Traffic Control</span>
-                    </div>
-                    <div class="nav-item" onclick="showSection('ml-engine')">
+                    </button>
+                    <button type="button" class="nav-item" onclick="showSection('ml-engine')">
                         <span class="nav-item-icon">🤖</span>
                         <span class="nav-item-text">ML Engine</span>
-                    </div>
-                    <div class="nav-item" onclick="showSection('threat-detection')">
+                    </button>
+                    <button type="button" class="nav-item" onclick="showSection('threat-detection')">
                         <span class="nav-item-icon">🔍</span>
                         <span class="nav-item-text">Threat Detection</span>
-                    </div>
-                    <div class="nav-item" onclick="showSection('rule-management')">
+                    </button>
+                    <button type="button" class="nav-item" onclick="showSection('rule-management')">
                         <span class="nav-item-icon">📋</span>
                         <span class="nav-item-text">WAF Rules</span>
-                    </div>
+                    </button>
                 </div>
                 
                 <div class="nav-section">
