@@ -31,9 +31,11 @@ WAF_API_BASE = "http://localhost:8000"
 GRAFANA_BASE = "http://localhost:3000"
 PROMETHEUS_BASE = "http://localhost:9090"
 
-# Default credentials
+# The API creates its admin with WAF_ADMIN_PASSWORD (src/auth.py); log in with the same
+# value, or the bootstrap fails on any stack where the operator set it.
 DEFAULT_USERNAME = "admin"
-DEFAULT_PASSWORD = "admin123"
+# slopless-disable-next-line VBC-001 -- the same fallback src/auth.py uses when WAF_ADMIN_PASSWORD is unset
+DEFAULT_PASSWORD = os.getenv("WAF_ADMIN_PASSWORD", "admin123")
 
 # Nginx nodes configuration for Docker Compose
 NGINX_NODES = [
